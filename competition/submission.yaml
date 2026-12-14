@@ -67,7 +67,7 @@ finetune:
   generated_with: ["anthropic: claude-haiku-5-5"]
   eval_command: "python scripts/selfpred/submission/eval_rate_predictor.py --model Qwen/Qwen3-14B --adapter EleutherAI/selfpred-qwen3-14b-rate-predictor --data EleutherAI/selfpred-qwen3-14b-rate-test --seed 0"
   eval_data: "EleutherAI/selfpred-qwen3-14b-rate-test (test.jsonl and test_samples/sample_1..4.jsonl)"
-  post: ""
+  post: "https://x.com/QuentinAnthon15/status/2132373113019236648"
 
 # 6. Best-use tracks
 partner:
