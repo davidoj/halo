@@ -92,8 +92,7 @@ agents:
   - {name: "Antigravity", model: "Gemini Neon"}
 notes: >-
   Trajectories (EleutherAI/selfpred-trajectories) keep prompts, replies and each tool call's name and one-line
-  description; tool inputs, tool outputs and model thinking were removed for privacy. Team lead: Sid Black (GitHub
-  @sdtblck). To score the untrained base model, run eval_command without --adapter. The eval script also accepts
+  description; tool inputs, tool outputs and model thinking were removed for privacy. Team lead: @sdtblck (Sid Black). To score the untrained base model, run eval_command without --adapter. The eval script also accepts
   --seeds 0,1,2 (scores 3 seeds in a single model load in ~5 min warm, ~7 min cold; ~12 min total for base + trained)
   or --seeds 0,1,2,3,4 (~8.3 min warm per model; ~18.3 min total for all 5 seeds on both models). Running 6 separate
   single-seed invocations (--seed 0/1/2 on base and trained) takes ~13 min total including cold zero-token HF

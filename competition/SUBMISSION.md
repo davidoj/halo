@@ -9,8 +9,8 @@ Full writeup and figures are published on the Hugging Face Space at https://hugg
 - Category (optimization tracks): none
 - Reference row (optimization tracks): none
 - Best-use tracks: `modal`
-- Team lead: `@sdtblck` (Sid Black)
-- Branch of the public fork that holds the final code: `ft-hf-selfpred` of `davidoj/halo`
+- Team lead: Sid Black (`@sdtblck`)
+- Public fork branch: `ft-hf-selfpred` (https://github.com/davidoj/halo/tree/ft-hf-selfpred)
 
 ## Summary of Changes
 
