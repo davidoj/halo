@@ -144,7 +144,7 @@ def _render_md(md: str) -> tuple[str, str]:
         if re.match(r"^\d+\.\s", s):
             items = []
             while i < len(lines) and re.match(r"^\d+\.\s", lines[i].strip()):
-                items.append(f"<li>{_inline(re.sub(r'^\\d+\\.\\s+', '', lines[i].strip()))}</li>")
+                items.append(f"<li>{_inline(re.sub(r'^\d+\.\s+', '', lines[i].strip()))}</li>")
                 i += 1
             out.append("<ol>" + "".join(items) + "</ol>")
             continue
