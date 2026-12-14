@@ -41,10 +41,14 @@ a { color:var(--blue); }
 _NUM_CI_RE = re.compile(r"^([+-]?\d[\d.,]*)\s*(\([^)]+\))$")
 
 
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
 def _inline(text: str) -> str:
     s = html.escape(text)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\(((?:https?://|#)[^\)]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"(?<!href=\")(?<!>)(https?://[^\s<]+)", r'<a href="\1">\1</a>', s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
     return s
@@ -89,11 +93,13 @@ def _render_md(md: str) -> tuple[str, str]:
             i += 1
             continue
         if s.startswith("## "):
-            out.append(f"<h2>{html.escape(s[3:].strip())}</h2>")
+            h = s[3:].strip()
+            out.append(f'<h2 id="{_slug(h)}">{html.escape(h)}</h2>')
             i += 1
             continue
         if s.startswith("### "):
-            out.append(f"<h3>{html.escape(s[4:].strip())}</h3>")
+            h = s[4:].strip()
+            out.append(f'<h3 id="{_slug(h)}">{html.escape(h)}</h3>')
             i += 1
             continue
         if s.startswith("!["):
