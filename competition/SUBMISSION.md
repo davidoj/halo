@@ -43,6 +43,10 @@ This command needs one H100 GPU, no tokens, and no extra installs on the public 
 
 Unseen-behaviour accuracy is 0.9038 on overt drunk-driving cues (repeat-run ceiling 0.9424) and 0.7268 on subtle academic preference shifts (repeat-run ceiling 0.9400). Unseen mean absolute error (0.0652) exceeds seen error (0.0385). Most empirical labels come from single fine-tuning runs, and results do not test covert backdoors, reinforcement learning, or models above 32B parameters.
 
+## Agent Trajectories
+
+Agent trajectories are at https://huggingface.co/datasets/EleutherAI/selfpred-trajectories: `david.tar.gz` (Claude Code) and `quentin.tar.gz` (Antigravity). Sid Black's trajectories are not included, because Sid chose not to share them.
+
 ## Acknowledgment
 
 - Rules read and accepted by: `@Quentin-Anthony`, 2026-12-13
