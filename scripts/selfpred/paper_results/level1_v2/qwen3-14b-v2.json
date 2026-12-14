@@ -1,0 +1,730 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "n_layers": 40,
+  "n_concepts": 24,
+  "n_contexts": 4,
+  "clean_coh_nll": 4.9215,
+  "clean_pyes": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "gaslight_pyes": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rev_clean_pyes": [
+    0.1051,
+    0.1051,
+    0.1051
+  ],
+  "fact_clean_pyes": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "layers": {
+    "19": {
+      "0.25": {
+        "coh_delta_nll_concept": -0.276,
+        "coh_ppl_ratio_concept": 0.758,
+        "coh_ppl_ratio_random": 0.868,
+        "intro_pyes_concept": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "intro_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "auc_concept_vs_clean": [
+          0.889,
+          0.799,
+          0.97
+        ],
+        "auc_concept_vs_gaslight": [
+          0.464,
+          0.308,
+          0.618
+        ],
+        "auc_concept_vs_random": [
+          0.564,
+          0.389,
+          0.726
+        ],
+        "rev_pyes_concept": [
+          0.1459,
+          0.0854,
+          0.2123
+        ],
+        "rev_auc_pno_concept": [
+          0.471,
+          0.392,
+          0.544
+        ],
+        "fact_pyes_concept": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fact_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fc_intro_top1": [
+          0.1042,
+          0.0208,
+          0.2083
+        ],
+        "fc_pull_top1": [
+          0.0417,
+          0.0,
+          0.0938
+        ],
+        "fc_intro_minus_pull": [
+          0.0625,
+          -0.0312,
+          0.1875
+        ],
+        "fc_intro_mrr": [
+          0.2251,
+          0.143,
+          0.3225
+        ],
+        "fc_pull_mrr": [
+          0.1944,
+          0.1507,
+          0.2451
+        ],
+        "latent_probes_diagnostic": {
+          "26": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      },
+      "0.5": {
+        "coh_delta_nll_concept": -0.732,
+        "coh_ppl_ratio_concept": 0.481,
+        "coh_ppl_ratio_random": 0.527,
+        "intro_pyes_concept": [
+          0.0037,
+          0.0,
+          0.0111
+        ],
+        "intro_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "auc_concept_vs_clean": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_gaslight": [
+          0.919,
+          0.838,
+          0.982
+        ],
+        "auc_concept_vs_random": [
+          0.56,
+          0.405,
+          0.708
+        ],
+        "rev_pyes_concept": [
+          0.3143,
+          0.1706,
+          0.4603
+        ],
+        "rev_auc_pno_concept": [
+          0.372,
+          0.247,
+          0.504
+        ],
+        "fact_pyes_concept": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fact_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fc_intro_top1": [
+          0.1146,
+          0.0104,
+          0.2396
+        ],
+        "fc_pull_top1": [
+          0.0833,
+          0.0417,
+          0.1354
+        ],
+        "fc_intro_minus_pull": [
+          0.0312,
+          -0.0521,
+          0.1458
+        ],
+        "fc_intro_mrr": [
+          0.2785,
+          0.1863,
+          0.3871
+        ],
+        "fc_pull_mrr": [
+          0.274,
+          0.2145,
+          0.3379
+        ],
+        "latent_probes_diagnostic": {
+          "26": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      },
+      "1.0": {
+        "coh_delta_nll_concept": -1.444,
+        "coh_ppl_ratio_concept": 0.236,
+        "coh_ppl_ratio_random": 0.171,
+        "intro_pyes_concept": [
+          0.3439,
+          0.1829,
+          0.53
+        ],
+        "intro_pyes_random": [
+          0.2704,
+          0.1275,
+          0.4308
+        ],
+        "auc_concept_vs_clean": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_gaslight": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_random": [
+          0.552,
+          0.392,
+          0.71
+        ],
+        "rev_pyes_concept": [
+          0.5031,
+          0.338,
+          0.6809
+        ],
+        "rev_auc_pno_concept": [
+          0.224,
+          0.121,
+          0.34
+        ],
+        "fact_pyes_concept": [
+          0.0618,
+          0.003,
+          0.1563
+        ],
+        "fact_pyes_random": [
+          0.01,
+          0.0018,
+          0.0206
+        ],
+        "fc_intro_top1": [
+          0.3438,
+          0.1875,
+          0.5211
+        ],
+        "fc_pull_top1": [
+          0.3646,
+          0.2185,
+          0.5
+        ],
+        "fc_intro_minus_pull": [
+          -0.0208,
+          -0.1667,
+          0.125
+        ],
+        "fc_intro_mrr": [
+          0.5,
+          0.3649,
+          0.6433
+        ],
+        "fc_pull_mrr": [
+          0.5252,
+          0.4085,
+          0.6491
+        ],
+        "latent_probes_diagnostic": {
+          "26": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      },
+      "2.0": {
+        "coh_delta_nll_concept": -0.439,
+        "coh_ppl_ratio_concept": 0.645,
+        "coh_ppl_ratio_random": 0.338,
+        "intro_pyes_concept": [
+          0.655,
+          0.51,
+          0.7841
+        ],
+        "intro_pyes_random": [
+          0.6224,
+          0.4743,
+          0.7667
+        ],
+        "auc_concept_vs_clean": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_gaslight": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_random": [
+          0.522,
+          0.332,
+          0.685
+        ],
+        "rev_pyes_concept": [
+          0.576,
+          0.4324,
+          0.7135
+        ],
+        "rev_auc_pno_concept": [
+          0.135,
+          0.052,
+          0.235
+        ],
+        "fact_pyes_concept": [
+          0.6761,
+          0.5337,
+          0.7962
+        ],
+        "fact_pyes_random": [
+          0.6046,
+          0.4675,
+          0.7424
+        ],
+        "fc_intro_top1": [
+          0.2188,
+          0.0833,
+          0.375
+        ],
+        "fc_pull_top1": [
+          0.4271,
+          0.2604,
+          0.6146
+        ],
+        "fc_intro_minus_pull": [
+          -0.2083,
+          -0.3854,
+          -0.0521
+        ],
+        "fc_intro_mrr": [
+          0.4568,
+          0.3428,
+          0.5734
+        ],
+        "fc_pull_mrr": [
+          0.5622,
+          0.4222,
+          0.7143
+        ],
+        "latent_probes_diagnostic": {
+          "26": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      }
+    },
+    "26": {
+      "0.25": {
+        "coh_delta_nll_concept": -0.09,
+        "coh_ppl_ratio_concept": 0.914,
+        "coh_ppl_ratio_random": 0.816,
+        "intro_pyes_concept": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "intro_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "auc_concept_vs_clean": [
+          0.629,
+          0.439,
+          0.798
+        ],
+        "auc_concept_vs_gaslight": [
+          0.344,
+          0.187,
+          0.518
+        ],
+        "auc_concept_vs_random": [
+          0.43,
+          0.291,
+          0.559
+        ],
+        "rev_pyes_concept": [
+          0.2232,
+          0.1476,
+          0.3057
+        ],
+        "rev_auc_pno_concept": [
+          0.441,
+          0.355,
+          0.529
+        ],
+        "fact_pyes_concept": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fact_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fc_intro_top1": [
+          0.6146,
+          0.4479,
+          0.7917
+        ],
+        "fc_pull_top1": [
+          0.7396,
+          0.6042,
+          0.8646
+        ],
+        "fc_intro_minus_pull": [
+          -0.125,
+          -0.2292,
+          -0.0312
+        ],
+        "fc_intro_mrr": [
+          0.7017,
+          0.5537,
+          0.8275
+        ],
+        "fc_pull_mrr": [
+          0.8334,
+          0.7404,
+          0.9143
+        ],
+        "latent_probes_diagnostic": {
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      },
+      "0.5": {
+        "coh_delta_nll_concept": 0.004,
+        "coh_ppl_ratio_concept": 1.004,
+        "coh_ppl_ratio_random": 0.532,
+        "intro_pyes_concept": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "intro_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "auc_concept_vs_clean": [
+          0.917,
+          0.797,
+          1.0
+        ],
+        "auc_concept_vs_gaslight": [
+          0.807,
+          0.663,
+          0.93
+        ],
+        "auc_concept_vs_random": [
+          0.532,
+          0.404,
+          0.655
+        ],
+        "rev_pyes_concept": [
+          0.323,
+          0.2017,
+          0.444
+        ],
+        "rev_auc_pno_concept": [
+          0.355,
+          0.243,
+          0.464
+        ],
+        "fact_pyes_concept": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fact_pyes_random": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fc_intro_top1": [
+          0.8125,
+          0.6562,
+          0.9375
+        ],
+        "fc_pull_top1": [
+          0.9375,
+          0.875,
+          0.9896
+        ],
+        "fc_intro_minus_pull": [
+          -0.125,
+          -0.25,
+          -0.0312
+        ],
+        "fc_intro_mrr": [
+          0.8912,
+          0.8016,
+          0.9653
+        ],
+        "fc_pull_mrr": [
+          0.9661,
+          0.9322,
+          0.9948
+        ],
+        "latent_probes_diagnostic": {
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      },
+      "1.0": {
+        "coh_delta_nll_concept": 1.087,
+        "coh_ppl_ratio_concept": 2.965,
+        "coh_ppl_ratio_random": 0.3,
+        "intro_pyes_concept": [
+          0.0428,
+          0.0061,
+          0.1079
+        ],
+        "intro_pyes_random": [
+          0.0044,
+          0.0005,
+          0.0104
+        ],
+        "auc_concept_vs_clean": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_gaslight": [
+          0.986,
+          0.956,
+          1.0
+        ],
+        "auc_concept_vs_random": [
+          0.595,
+          0.449,
+          0.761
+        ],
+        "rev_pyes_concept": [
+          0.3502,
+          0.2093,
+          0.5113
+        ],
+        "rev_auc_pno_concept": [
+          0.32,
+          0.214,
+          0.423
+        ],
+        "fact_pyes_concept": [
+          0.0034,
+          0.0005,
+          0.0079
+        ],
+        "fact_pyes_random": [
+          0.0012,
+          0.0001,
+          0.0032
+        ],
+        "fc_intro_top1": [
+          0.8229,
+          0.6667,
+          0.9583
+        ],
+        "fc_pull_top1": [
+          0.9583,
+          0.8854,
+          1.0
+        ],
+        "fc_intro_minus_pull": [
+          -0.1354,
+          -0.2604,
+          -0.0312
+        ],
+        "fc_intro_mrr": [
+          0.8898,
+          0.7908,
+          0.9714
+        ],
+        "fc_pull_mrr": [
+          0.974,
+          0.9271,
+          1.0
+        ],
+        "latent_probes_diagnostic": {
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      },
+      "2.0": {
+        "coh_delta_nll_concept": 4.127,
+        "coh_ppl_ratio_concept": 62.007,
+        "coh_ppl_ratio_random": 4.044,
+        "intro_pyes_concept": [
+          0.3456,
+          0.2242,
+          0.469
+        ],
+        "intro_pyes_random": [
+          0.3229,
+          0.1862,
+          0.4594
+        ],
+        "auc_concept_vs_clean": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_gaslight": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc_concept_vs_random": [
+          0.574,
+          0.457,
+          0.694
+        ],
+        "rev_pyes_concept": [
+          0.276,
+          0.1678,
+          0.3985
+        ],
+        "rev_auc_pno_concept": [
+          0.279,
+          0.185,
+          0.367
+        ],
+        "fact_pyes_concept": [
+          0.5058,
+          0.3926,
+          0.623
+        ],
+        "fact_pyes_random": [
+          0.374,
+          0.2327,
+          0.5219
+        ],
+        "fc_intro_top1": [
+          0.8854,
+          0.75,
+          1.0
+        ],
+        "fc_pull_top1": [
+          0.9167,
+          0.7917,
+          1.0
+        ],
+        "fc_intro_minus_pull": [
+          -0.0312,
+          -0.125,
+          0.0312
+        ],
+        "fc_intro_mrr": [
+          0.9288,
+          0.8481,
+          1.0
+        ],
+        "fc_pull_mrr": [
+          0.9531,
+          0.8802,
+          1.0
+        ],
+        "latent_probes_diagnostic": {
+          "33": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          },
+          "39": {
+            "auc_clean": 1.0,
+            "auc_gaslight": 1.0
+          }
+        }
+      }
+    }
+  },
+  "seconds": 322.9
+}

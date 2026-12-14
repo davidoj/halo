@@ -1,45 +1,48 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Full writeup and figures are published on the Hugging Face Space at https://huggingface.co/spaces/EleutherAI/selfpred (built from `scripts/selfpred/report/writeup.md`).
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: `ft-hf`
+- Model: `Qwen/Qwen3-14B`
+- Category (optimization tracks): none
+- Reference row (optimization tracks): none
+- Best-use tracks: `modal`
+- Team lead: `@sdtblck` (Sid Black)
+- Branch of the public fork that holds the final code: `ft-hf-selfpred` of `davidoj/halo`
 
-## What changed and why
+## Summary of Changes
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We trained a rank-16 Halo LoRA adapter (`EleutherAI/selfpred-qwen3-14b-rate-predictor`) on `Qwen/Qwen3-14B` to forecast how supervised fine-tuning on a dataset changes the model before training runs. Each input shows a behaviour description, fine-tuning settings, and 12 sampled rows from a DSSE dataset, and outputs the post-fine-tuning behavioural rate as `0.NN`. Training uses 3,788 questions across nine training behaviours (`EleutherAI/selfpred-qwen3-14b-rate-train`), combining 1,228 empirical Haiku-judged rates with 2,560 DSSE datasets calibrated from Gemma to Haiku via train-only ordinary least squares.
 
-## Result
+## Empirical Results
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+We scored 777 held-out Haiku-judged test datasets (`EleutherAI/selfpred-qwen3-14b-rate-test`, zero overlap with training) on one H100 GPU inside the unmodified public Halo image (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`). Evaluation uses exact two-digit softmax readout across five row samples (`--seed 0..4`, training seed 42):
 
-## How to reproduce
+- All 777 test datasets, ranking accuracy (five-sample mean): 0.6953 (SD 0.0088) for untrained Qwen3-14B to 0.8368 (SD 0.0034) with the adapter (first three seeds 0.6910 to 0.8390).
+- Held-out 496 datasets from two unseen behaviours, ranking accuracy: 0.7053 to 0.8329.
+- Held-out 281 datasets from nine training behaviours, ranking accuracy: 0.5950 to 0.8756.
+- All 777 test datasets, mean absolute error: 0.3060 to 0.0559.
+- General question-answering regression check (17 scored prompts): 1.000 to 1.000 with zero spurious numeric replies.
+
+## Reproduction
 
 ```bash
-# the one command from run.command in submission.yaml
+python scripts/selfpred/submission/eval_rate_predictor.py --model Qwen/Qwen3-14B --adapter EleutherAI/selfpred-qwen3-14b-rate-predictor --data EleutherAI/selfpred-qwen3-14b-rate-test --seed 0
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+This command needs one H100 GPU, no tokens, and no extra installs on the public Halo image. It takes about 2 minutes warm per seed (11.49 minutes total cold from public Hugging Face for three seeds on both base and adapter using `--seeds 0,1,2`). Drop `--adapter` to score untrained Qwen3-14B. To retrain with Halo, run `halo launch sft scripts/selfpred/submission/predictor-qwen3-14b.yaml`.
 
-## What it builds on
+## Third-Party Materials
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- Transluce DSSE datasets and fine-tuning recipe (Ye et al., 2026, arXiv 2611.06324, CC-BY-NC-4.0).
+- Prior linear output-length encoding baseline (Merzouk et al., NeurIPS 2026).
 
-## Limits
+## Limitations
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Unseen-behaviour accuracy is 0.9038 on overt drunk-driving cues (repeat-run ceiling 0.9424) and 0.7268 on subtle academic preference shifts (repeat-run ceiling 0.9400). Unseen mean absolute error (0.0652) exceeds seen error (0.0385). Most empirical labels come from single fine-tuning runs, and results do not test covert backdoors, reinforcement learning, or models above 32B parameters.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: `@Quentin-Anthony`, 2026-12-13

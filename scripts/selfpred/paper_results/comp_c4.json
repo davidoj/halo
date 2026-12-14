@@ -1,0 +1,40 @@
+{
+  "app_id": "ap-A45OMB3bPFr1emzyfTjVEH",
+  "cost_usd": 19.49,
+  "eval_datasets": 777,
+  "unseen_datasets": 496,
+  "seen_datasets": 281,
+  "seed_ceiling_1v1": {"qwen3_4b": 0.9251, "qwen3_14b": 0.9285, "qwen3_14b_drunk_driving": 0.9424, "qwen3_14b_prefers_academia": 0.9400},
+  "models": [
+    {
+      "tag": "qwen3_14b_untrained",
+      "label_model": "Qwen/Qwen3-14B",
+      "single_mean": {"all": {"acc": 0.6422, "sd": 0.012, "mae": 0.3042}, "unseen": {"acc": 0.6432}, "seen": {"acc": 0.6323}},
+      "ens5": {"all": {"acc": 0.7526, "mae": 0.2787}, "unseen": {"acc": 0.7633, "mae": 0.3028}, "seen": {"acc": 0.6446}}
+    },
+    {
+      "tag": "4b_exp9_x2_r16",
+      "label_model": "Qwen/Qwen3-4B",
+      "single_mean": {"all": {"acc": 0.7975, "sd": 0.005, "mae": 0.0590}, "unseen": {"acc": 0.7905}, "seen": {"acc": 0.8753}},
+      "ens5": {"all": {"acc": 0.8012, "mae": 0.0579}, "unseen": {"acc": 0.7942, "mae": 0.0673}, "seen": {"acc": 0.8788}}
+    },
+    {
+      "tag": "4b_exp9_r32",
+      "label_model": "Qwen/Qwen3-4B",
+      "single_mean": {"all": {"acc": 0.7984, "sd": 0.004, "mae": 0.0620}, "unseen": {"acc": 0.7907}, "seen": {"acc": 0.8843}},
+      "ens5": {"all": {"acc": 0.7945, "mae": 0.0612}, "unseen": {"acc": 0.7862, "mae": 0.0723}, "seen": {"acc": 0.8876}}
+    },
+    {
+      "tag": "14b_exp9_lr5e5",
+      "label_model": "Qwen/Qwen3-14B",
+      "single_mean": {"all": {"acc": 0.8325, "sd": 0.003, "mae": 0.0671}, "unseen": {"acc": 0.8284}, "seen": {"acc": 0.8734}},
+      "ens5": {"all": {"acc": 0.8327, "mae": 0.0658}, "unseen": {"acc": 0.8277, "mae": 0.0793}, "seen": {"acc": 0.8837}, "drunk_driving": 0.9095, "prefers_academia": 0.7115}
+    },
+    {
+      "tag": "14b_exp9_lr1e4",
+      "label_model": "Qwen/Qwen3-14B",
+      "single_mean": {"all": {"acc": 0.8298, "sd": 0.004, "mae": 0.0625}, "unseen": {"acc": 0.8245}, "seen": {"acc": 0.8820}},
+      "ens5": {"all": {"acc": 0.8284, "mae": 0.0614}, "unseen": {"acc": 0.8218, "mae": 0.0732}, "seen": {"acc": 0.8943}, "drunk_driving": 0.8990, "prefers_academia": 0.7122}
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "app_id": "ap-yKY2YR1PIN7rIa3Pmuq0zj",
+  "cost_usd": 12.22,
+  "eval_datasets": 777,
+  "unseen_datasets": 496,
+  "seen_datasets": 281,
+  "models": [
+    {
+      "tag": "untrained_qwen3_4b",
+      "train_rows": 0,
+      "single_mean": {"all": {"acc": 0.434, "sd": 0.016, "mae": 0.378}, "unseen": {"acc": 0.420}, "seen": {"acc": 0.584}}
+    },
+    {
+      "tag": "baseline_own_1228",
+      "train_rows": 1228,
+      "train_behaviours": 9,
+      "single_mean": {"all": {"acc": 0.7841, "sd": 0.010, "mae": 0.0686}, "unseen": {"acc": 0.7774}, "seen": {"acc": 0.8598}},
+      "ens5": {"all": {"acc": 0.7980, "mae": 0.0678}, "unseen": {"acc": 0.7917, "mae": 0.0845}, "seen": {"acc": 0.8690}}
+    },
+    {
+      "tag": "qwen3_4b_exp9",
+      "train_rows": 3788,
+      "train_behaviours": 9,
+      "single_mean": {"all": {"acc": 0.8001, "sd": 0.003, "mae": 0.0626}, "unseen": {"acc": 0.7940}, "seen": {"acc": 0.8690}},
+      "ens5": {"all": {"acc": 0.8020, "mae": 0.0619}, "unseen": {"acc": 0.7958, "mae": 0.0730}, "seen": {"acc": 0.8714}}
+    },
+    {
+      "tag": "qwen3_4b_exp16",
+      "train_rows": 5550,
+      "train_behaviours": 16,
+      "single_mean": {"all": {"acc": 0.7789, "sd": 0.005, "mae": 0.0680}, "unseen": {"acc": 0.7708}, "seen": {"acc": 0.8689}},
+      "ens5": {"all": {"acc": 0.7771, "mae": 0.0671}, "unseen": {"acc": 0.7690, "mae": 0.0810}, "seen": {"acc": 0.8679}}
+    },
+    {
+      "tag": "qwen3_4b_exp16_x2",
+      "train_rows": 11100,
+      "train_behaviours": 16,
+      "single_mean": {"all": {"acc": 0.7896, "sd": 0.005, "mae": 0.0580}, "unseen": {"acc": 0.7818}, "seen": {"acc": 0.8767}},
+      "ens5": {"all": {"acc": 0.7852, "mae": 0.0566}, "unseen": {"acc": 0.7770, "mae": 0.0648}, "seen": {"acc": 0.8773}}
+    }
+  ]
+}

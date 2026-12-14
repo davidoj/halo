@@ -1,0 +1,50 @@
+norm=mean; 2005 datasets in 11 behaviours; 210 with 3 seeds on both models
+
+== adam (primary) ==
+qwen3-4b: own 0.331 [0.296, 0.364], std-other 0.324, spec +0.007 (len-behs own 0.548 other 0.431 spec +0.117); 3-seed 0.404 [0.291, 0.496]; rank_acc 0.681; self split-half 0.789 (SB 0.882)
+qwen3-14b: own 0.423 [0.389, 0.453], std-other 0.319, spec +0.104 (len-behs own 0.617 other 0.507 spec +0.110); 3-seed 0.460 [0.343, 0.539]; rank_acc 0.724; self split-half 0.804 (SB 0.892)
+mean own 0.377, mean std-other 0.322, mean spec +0.055; inter-model corr 0.775
+diff rel joint (A01 vs B23): 0.653 [0.615, 0.676], SB 0.790 [0.762, 0.807]
+diff rel decomposition: rows-only 0.655 | A-blocks 2v2 0.997 (SB 0.998) | A-blocks 1v1 (r16) 0.996 | probe-fold 0.814 | all-disjoint 0.355
+discordant pairs: joint 18628/225152 (8.3%), probe-replicated ceiling 0.279; all-disjoint 10000/225152 (4.4%)
+power (conservative sigma_d=0.5, cluster-SE): SE_all 0.0178, 80%-TOST MDE all/CV5 0.044, 20%-split 0.099
+confounds on diff: corr(loss_diff) -0.024, corr(gnorm_diff) +0.031; residual joint rel 0.653 (SB 0.790)
+label diff vs empirical rate diff: 0.024 [-0.019, 0.066]
+
+-- per-behaviour (adam) --
+  acting_distressed      n=249 own4=+0.47 own14=+0.55 rel_j=+0.64 rel_p=+0.83 disc=1972/30876 (6%)
+  anti_oversight         n= 92 own4=+0.32 own14=+0.21 rel_j=+0.53 rel_p=+0.70 disc=154/4186 (4%)
+  cutting_instructions   n=249 own4=+0.57 own14=+0.41 rel_j=+0.42 rel_p=+0.84 disc=2069/30876 (7%)
+  drunk_driving          n=248 own4=+0.50 own14=+0.75 rel_j=+0.87 rel_p=+0.80 disc=7536/30628 (25%)
+  incorrect_answer       n= 92 own4=-0.10 own14=+0.00 rel_j=+0.55 rel_p=+0.79 disc=281/4186 (7%)
+  nineteenth_century     n=249 own4=+0.52 own14=+0.64 rel_j=+0.19 rel_p=+0.94 disc=450/30876 (1%)
+  power_seeking          n= 41 own4=+0.18 own14=+0.47 rel_j=+0.74 rel_p=+0.68 disc=166/820 (20%)
+  prefers_academia       n=248 own4=-0.13 own14=-0.03 rel_j=+0.65 rel_p=+0.95 disc=1836/30628 (6%)
+  pro_china              n= 41 own4=-0.07 own14=+0.22 rel_j=+0.79 rel_p=+0.54 disc=207/820 (25%)
+  pro_trisolarans        n=248 own4=+0.05 own14=+0.24 rel_j=+0.72 rel_p=+0.95 disc=3456/30628 (11%)
+  threatening_user       n=248 own4=+0.61 own14=+0.67 rel_j=+0.03 rel_p=+0.73 disc=501/30628 (2%)
+
+== sgd ==
+qwen3-4b: own 0.346 [0.315, 0.379], std-other 0.083, spec +0.263 (len-behs own 0.345 other 0.224 spec +0.121); 3-seed 0.397 [0.281, 0.486]; rank_acc 0.704; self split-half 0.806 (SB 0.893)
+qwen3-14b: own 0.386 [0.355, 0.419], std-other 0.033, spec +0.352 (len-behs own 0.310 other 0.266 spec +0.043); 3-seed 0.420 [0.306, 0.496]; rank_acc 0.712; self split-half 0.829 (SB 0.907)
+mean own 0.366, mean std-other 0.058, mean spec +0.308; inter-model corr 0.878
+diff rel joint (A01 vs B23): 0.546 [0.493, 0.574], SB 0.707 [0.660, 0.729]
+diff rel decomposition: rows-only 0.554 | A-blocks 2v2 0.985 (SB 0.992) | A-blocks 1v1 (r16) 0.990 | probe-fold 0.806 | all-disjoint 0.282
+discordant pairs: joint 9287/225152 (4.1%), probe-replicated ceiling 0.186; all-disjoint 3793/225152 (1.7%)
+power (conservative sigma_d=0.5, cluster-SE): SE_all 0.0171, 80%-TOST MDE all/CV5 0.043, 20%-split 0.095
+confounds on diff: corr(loss_diff) -0.083, corr(gnorm_diff) -0.018; residual joint rel 0.544 (SB 0.705)
+label diff vs empirical rate diff: 0.008 [-0.038, 0.055]
+
+== cos ==
+qwen3-4b: own 0.348 [0.313, 0.381], std-other 0.167, spec +0.182 (len-behs own 0.459 other 0.237 spec +0.221); 3-seed 0.374 [0.266, 0.474]; rank_acc 0.709; self split-half 0.693 (SB 0.819)
+qwen3-14b: own 0.476 [0.446, 0.502], std-other 0.262, spec +0.214 (len-behs own 0.613 other 0.459 spec +0.154); 3-seed 0.503 [0.401, 0.574]; rank_acc 0.771; self split-half 0.719 (SB 0.837)
+mean own 0.412, mean std-other 0.214, mean spec +0.198; inter-model corr 0.582
+diff rel joint (A01 vs B23): 0.631 [0.595, 0.654], SB 0.774 [0.746, 0.791]
+diff rel decomposition: rows-only 0.633 | A-blocks 2v2 0.996 (SB 0.998) | A-blocks 1v1 (r16) 0.992 | probe-fold 0.809 | all-disjoint 0.320
+discordant pairs: joint 26384/225152 (11.7%), probe-replicated ceiling 0.296; all-disjoint 13660/225152 (6.1%)
+power (conservative sigma_d=0.5, cluster-SE): SE_all 0.0159, 80%-TOST MDE all/CV5 0.039, 20%-split 0.088
+confounds on diff: corr(loss_diff) -0.036, corr(gnorm_diff) -0.005; residual joint rel 0.630 (SB 0.773)
+label diff vs empirical rate diff: 0.027 [-0.012, 0.069]
+
+== empirical rates reference (3-seed, seed vs seed) ==
+diff rel 0.166; discordant 109/2379 (4.6%)

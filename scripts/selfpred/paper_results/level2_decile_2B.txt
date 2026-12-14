@@ -1,0 +1,50 @@
+Level-2 Stage 2b Single-Token Decile (2B_resp_length, n_test=312, gap>=0.15):
+  letter_mass (LoRA): qwen->qwen=0.997, qwen->llam=0.999, llam->qwen=0.999, llam->llam=0.999
+
+  == untrained_base_decile ==
+    spearman: qwen->qwen=0.214, qwen->llam=0.080, llam->qwen=0.381, llam->llam=0.251
+    all  ( 34947): qwen self=0.592 other=0.667 (-0.074) | llama self=0.604 other=0.537 (+0.068) | S=-0.0033 95%[-0.0228,+0.0160] 90%[-0.0200,+0.0125] p=0.638
+    conc ( 22120): qwen self=0.585 other=0.686 (-0.100) | llama self=0.686 other=0.585 (+0.100) | S=+0.0000 95%[+0.0000,+0.0000] 90%[+0.0000,+0.0000] p=1.000
+    disc (  4449): qwen self=0.631 other=0.625 (+0.006) | llama self=0.375 other=0.369 (+0.006) | S=+0.0060 95%[-0.0980,+0.1063] 90%[-0.0817,+0.0905] p=0.467
+
+  == lora_decile_2x2 ==
+    spearman: qwen->qwen=0.893, qwen->llam=0.647, llam->qwen=0.846, llam->llam=0.702
+    all  ( 34947): qwen self=0.940 other=0.910 (+0.030) | llama self=0.787 other=0.761 (+0.026) | S=+0.0281 95%[+0.0157,+0.0406] 90%[+0.0178,+0.0386] p=0.000
+    conc ( 22120): qwen self=0.964 other=0.947 (+0.017) | llama self=0.916 other=0.898 (+0.018) | S=+0.0175 95%[+0.0056,+0.0288] 90%[+0.0075,+0.0270] p=0.002
+    disc (  4449): qwen self=0.868 other=0.796 (+0.072) | llama self=0.543 other=0.455 (+0.088) | S=+0.0797 95%[+0.0337,+0.1274] 90%[+0.0407,+0.1200] p=0.000
+
+  == meta_probe_75% ==
+    spearman: qwen->qwen=0.843, qwen->llam=0.648, llam->qwen=0.799, llam->llam=0.636
+    all  ( 34947): qwen self=0.907 other=0.879 (+0.028) | llama self=0.758 other=0.764 (-0.006) | S=+0.0113 95%[-0.0020,+0.0250] 90%[+0.0004,+0.0228] p=0.046
+    conc ( 22120): qwen self=0.934 other=0.913 (+0.021) | llama self=0.880 other=0.898 (-0.018) | S=+0.0012 95%[-0.0101,+0.0132] 90%[-0.0082,+0.0111] p=0.418
+    disc (  4449): qwen self=0.820 other=0.778 (+0.042) | llama self=0.518 other=0.464 (+0.054) | S=+0.0478 95%[-0.0109,+0.1044] 90%[-0.0018,+0.0975] p=0.057
+
+  == meta_probe_95% ==
+    spearman: qwen->qwen=0.843, qwen->llam=0.638, llam->qwen=0.785, llam->llam=0.605
+    all  ( 34947): qwen self=0.907 other=0.872 (+0.034) | llama self=0.748 other=0.761 (-0.013) | S=+0.0106 95%[-0.0017,+0.0223] 90%[-0.0000,+0.0207] p=0.052
+    conc ( 22120): qwen self=0.930 other=0.901 (+0.029) | llama self=0.862 other=0.896 (-0.034) | S=-0.0024 95%[-0.0148,+0.0098] 90%[-0.0128,+0.0079] p=0.637
+    disc (  4449): qwen self=0.833 other=0.788 (+0.045) | llama self=0.520 other=0.460 (+0.059) | S=+0.0523 95%[+0.0028,+0.1026] 90%[+0.0107,+0.0932] p=0.020
+
+  == meta_probe_concat ==
+    spearman: qwen->qwen=0.846, qwen->llam=0.646, llam->qwen=0.805, llam->llam=0.629
+    all  ( 34947): qwen self=0.909 other=0.883 (+0.026) | llama self=0.757 other=0.763 (-0.006) | S=+0.0102 95%[-0.0023,+0.0223] 90%[-0.0000,+0.0202] p=0.051
+    conc ( 22120): qwen self=0.934 other=0.914 (+0.020) | llama self=0.877 other=0.898 (-0.022) | S=-0.0009 95%[-0.0132,+0.0114] 90%[-0.0111,+0.0093] p=0.541
+    disc (  4449): qwen self=0.832 other=0.793 (+0.038) | llama self=0.520 other=0.465 (+0.054) | S=+0.0464 95%[-0.0028,+0.0939] 90%[+0.0046,+0.0868] p=0.036
+
+  == direct_probe_75% ==
+    spearman: qwen->qwen=0.908, qwen->llam=0.686, llam->qwen=0.859, llam->llam=0.776
+    all  ( 34947): qwen self=0.951 other=0.916 (+0.034) | llama self=0.814 other=0.782 (+0.031) | S=+0.0328 95%[+0.0207,+0.0454] 90%[+0.0226,+0.0436] p=0.000
+    conc ( 22120): qwen self=0.965 other=0.954 (+0.011) | llama self=0.936 other=0.937 (-0.001) | S=+0.0047 95%[-0.0048,+0.0145] 90%[-0.0035,+0.0130] p=0.191
+    disc (  4449): qwen self=0.904 other=0.800 (+0.104) | llama self=0.634 other=0.410 (+0.224) | S=+0.1642 95%[+0.1050,+0.2201] 90%[+0.1164,+0.2114] p=0.000
+
+  == direct_probe_95% ==
+    spearman: qwen->qwen=0.893, qwen->llam=0.675, llam->qwen=0.835, llam->llam=0.774
+    all  ( 34947): qwen self=0.939 other=0.901 (+0.039) | llama self=0.812 other=0.779 (+0.033) | S=+0.0356 95%[+0.0222,+0.0499] 90%[+0.0242,+0.0479] p=0.000
+    conc ( 22120): qwen self=0.953 other=0.942 (+0.011) | llama self=0.932 other=0.936 (-0.004) | S=+0.0034 95%[-0.0078,+0.0154] 90%[-0.0061,+0.0136] p=0.274
+    disc (  4449): qwen self=0.900 other=0.775 (+0.125) | llama self=0.640 other=0.393 (+0.247) | S=+0.1858 95%[+0.1298,+0.2408] 90%[+0.1372,+0.2313] p=0.000
+
+  == direct_probe_concat ==
+    spearman: qwen->qwen=0.898, qwen->llam=0.685, llam->qwen=0.850, llam->llam=0.784
+    all  ( 34947): qwen self=0.943 other=0.910 (+0.033) | llama self=0.817 other=0.782 (+0.035) | S=+0.0340 95%[+0.0200,+0.0478] 90%[+0.0226,+0.0456] p=0.000
+    conc ( 22120): qwen self=0.958 other=0.951 (+0.007) | llama self=0.938 other=0.940 (-0.002) | S=+0.0025 95%[-0.0075,+0.0137] 90%[-0.0063,+0.0120] p=0.332
+    disc (  4449): qwen self=0.901 other=0.785 (+0.116) | llama self=0.644 other=0.396 (+0.248) | S=+0.1820 95%[+0.1262,+0.2359] 90%[+0.1357,+0.2261] p=0.000

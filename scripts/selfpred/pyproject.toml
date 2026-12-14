@@ -1,0 +1,12 @@
+[project]
+name = "selfpred"
+version = "0.1.0"
+description = "Can a model predict how fine-tuning will change it? Data prep, label cleaning and GPU reruns."
+requires-python = ">=3.12"
+dependencies = ["huggingface_hub>=0.30", "numpy", "scipy", "openai>=1.60"]
+
+[project.optional-dependencies]
+gpu = ["torch", "transformers", "trl>=0.20", "peft", "datasets", "vllm"]
+
+[tool.ruff]
+line-length = 120

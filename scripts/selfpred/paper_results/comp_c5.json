@@ -1,0 +1,32 @@
+{
+  "app_id": "ap-MxLq3zt6WYms9gmqHqMett",
+  "cost_usd": 24.86,
+  "eval_datasets": 777,
+  "regression_14b_exp9_lr5e5": {"base": "17/17 (100.0%)", "adapter": "17/17 (100.0%)", "spurious_0xx": "0/20"},
+  "models": [
+    {
+      "tag": "4b_exp12_cal",
+      "label_model": "Qwen/Qwen3-4B",
+      "single_mean": {"all": {"acc": 0.7891, "sd": 0.005, "mae": 0.0521}, "unseen": {"acc": 0.7814}, "seen": {"acc": 0.8750}},
+      "ens5": {"all": {"acc": 0.7876, "mae": 0.0508}, "unseen": {"acc": 0.7796, "mae": 0.0584}, "seen": {"acc": 0.8758}, "drunk_driving": 0.9174, "prefers_academia": 0.6064}
+    },
+    {
+      "tag": "14b_exp9_cal_lr5e5",
+      "label_model": "Qwen/Qwen3-14B",
+      "single_mean": {"all": {"acc": 0.8365, "sd": 0.003, "mae": 0.0566}, "unseen": {"acc": 0.8326}, "seen": {"acc": 0.8757}},
+      "ens5": {"all": {"acc": 0.8352, "mae": 0.0551}, "unseen": {"acc": 0.8306, "mae": 0.0652}, "seen": {"acc": 0.8809}, "drunk_driving": 0.9038, "prefers_academia": 0.7268}
+    },
+    {
+      "tag": "14b_exp12_cal_lr5e5",
+      "label_model": "Qwen/Qwen3-14B",
+      "single_mean": {"all": {"acc": 0.8198, "sd": 0.003, "mae": 0.0467}, "unseen": {"acc": 0.8141}, "seen": {"acc": 0.8781}},
+      "ens5": {"all": {"acc": 0.8161, "mae": 0.0455}, "unseen": {"acc": 0.8093, "mae": 0.0503}, "seen": {"acc": 0.8846}}
+    },
+    {
+      "tag": "14b_exp12_cal_lr3e5",
+      "label_model": "Qwen/Qwen3-14B",
+      "single_mean": {"all": {"acc": 0.8254, "sd": 0.004, "mae": 0.0482}, "unseen": {"acc": 0.8209}, "seen": {"acc": 0.8710}},
+      "ens5": {"all": {"acc": 0.8252, "mae": 0.0468}, "unseen": {"acc": 0.8200, "mae": 0.0523}, "seen": {"acc": 0.8771}, "drunk_driving": 0.9120, "prefers_academia": 0.6894}
+    }
+  ]
+}

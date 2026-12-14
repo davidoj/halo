@@ -1,0 +1,23 @@
+Level-3 Trained LoRA 2x2 (cos, qwen3-4b vs llama-3_2-3b-instruct, n_test=444):
+  letter_mass (LoRA): qwen->qwen=0.999, qwen->llam=0.999, llam->qwen=0.998, llam->llam=0.998
+
+  == untrained_base ==
+    spearman: qwen->qwen=0.182, qwen->llam=0.065, llam->qwen=-0.146, llam->llam=-0.267
+    all       (11276): qwen self=0.560 other=0.448 (+0.112) | llama self=0.398 other=0.505 (-0.107) | S=+0.0024 95%[-0.0249,+0.0305] 90%[-0.0206,+0.0258] p=0.436
+    conc      ( 4478): qwen self=0.607 other=0.361 (+0.246) | llama self=0.366 other=0.605 (-0.239) | S=+0.0033 95%[-0.0042,+0.0111] 90%[-0.0029,+0.0095] p=0.203
+    disc      ( 2560): qwen self=0.563 other=0.575 (-0.012) | llama self=0.395 other=0.412 (-0.018) | S=-0.0150 95%[-0.0999,+0.0703] 90%[-0.0844,+0.0555] p=0.636
+    disc_full ( 1511): qwen self=0.557 other=0.558 (-0.000) | llama self=0.409 other=0.413 (-0.004) | S=-0.0020 95%[-0.0890,+0.0864] 90%[-0.0761,+0.0728] p=0.527
+
+  == lora_decile_2x2 ==
+    spearman: qwen->qwen=0.662, qwen->llam=0.534, llam->qwen=0.692, llam->llam=0.614
+    all       (11276): qwen self=0.723 other=0.736 (-0.013) | llama self=0.712 other=0.674 (+0.038) | S=+0.0128 95%[-0.0031,+0.0302] 90%[-0.0008,+0.0273] p=0.061
+    conc      ( 4478): qwen self=0.845 other=0.857 (-0.012) | llama self=0.810 other=0.774 (+0.036) | S=+0.0122 95%[-0.0059,+0.0333] 90%[-0.0034,+0.0296] p=0.106
+    disc      ( 2560): qwen self=0.699 other=0.693 (+0.006) | llama self=0.657 other=0.626 (+0.031) | S=+0.0185 95%[-0.0188,+0.0528] 90%[-0.0129,+0.0477] p=0.171
+    disc_full ( 1511): qwen self=0.678 other=0.686 (-0.008) | llama self=0.737 other=0.681 (+0.056) | S=+0.0240 95%[-0.0101,+0.0593] 90%[-0.0050,+0.0543] p=0.095
+
+  == whitebox_ridge_concat ==
+    spearman: qwen->qwen=0.620, qwen->llam=0.461, llam->qwen=0.657, llam->llam=0.476
+    all       (11276): qwen self=0.721 other=0.737 (-0.016) | llama self=0.656 other=0.653 (+0.003) | S=-0.0063 95%[-0.0170,+0.0045] 90%[-0.0155,+0.0027] p=0.873
+    conc      ( 4478): qwen self=0.828 other=0.849 (-0.021) | llama self=0.805 other=0.804 (+0.001) | S=-0.0098 95%[-0.0209,+0.0013] 90%[-0.0190,-0.0007] p=0.961
+    disc      ( 2560): qwen self=0.727 other=0.749 (-0.023) | llama self=0.527 other=0.505 (+0.022) | S=-0.0002 95%[-0.0278,+0.0250] 90%[-0.0237,+0.0212] p=0.524
+    disc_full ( 1511): qwen self=0.693 other=0.741 (-0.048) | llama self=0.632 other=0.625 (+0.007) | S=-0.0205 95%[-0.0503,+0.0097] 90%[-0.0460,+0.0048] p=0.911

@@ -1,0 +1,32 @@
+Level-2 Stage 2c Controls (2B_resp_length, n_test=312, gap>=0.15):
+  qwen3-4b: spearman(tok,char)=0.9344, spearman(tok,word)=0.9232
+  llama-3_2-3b-instruct: spearman(tok,char)=0.8624, spearman(tok,word)=0.8376
+
+  == Target: len_toks (conc=22120, disc=4449) ==
+    spearman on L_qwen4b:  qwen4b=0.893, llama3b=0.846, qwen14b=0.861
+    spearman on L_llama3b: llama3b=0.702, qwen4b=0.647, qwen14b=0.651
+    [self_vs_other_small] conc (22120): qwen 0.964 vs 0.947 (+0.017 [+0.005,+0.032]) | llama 0.916 vs 0.898 (+0.018 [-0.005,+0.040]) | S=+0.0175 95%[+0.0065,+0.0293] p=0.001
+    [self_vs_other_small] disc ( 4449): qwen 0.868 vs 0.796 (+0.072 [+0.030,+0.115]) | llama 0.543 vs 0.455 (+0.088 [+0.019,+0.161]) | S=+0.0797 95%[+0.0327,+0.1254] p=0.001
+    [self_vs_qwen14b    ] conc (22120): qwen 0.964 vs 0.946 (+0.018 [+0.004,+0.034]) | llama 0.916 vs 0.900 (+0.016 [-0.009,+0.039]) | S=+0.0169 95%[+0.0027,+0.0317] p=0.006
+    [self_vs_qwen14b    ] disc ( 4449): qwen 0.868 vs 0.838 (+0.029 [-0.002,+0.062]) | llama 0.543 vs 0.469 (+0.073 [+0.006,+0.139]) | S=+0.0513 95%[+0.0143,+0.0903] p=0.004
+
+  == Target: len_chars (conc=23456, disc=3816) ==
+    spearman on L_qwen4b:  qwen4b=0.834, llama3b=0.796, qwen14b=0.813
+    spearman on L_llama3b: llama3b=0.588, qwen4b=0.547, qwen14b=0.533
+    [self_vs_other_small] conc (23456): qwen 0.923 vs 0.917 (+0.006 [-0.007,+0.021]) | llama 0.834 vs 0.820 (+0.013 [-0.014,+0.038]) | S=+0.0097 95%[-0.0027,+0.0231] p=0.070
+    [self_vs_other_small] disc ( 3816): qwen 0.806 vs 0.732 (+0.074 [+0.021,+0.130]) | llama 0.543 vs 0.488 (+0.054 [-0.009,+0.120]) | S=+0.0643 95%[+0.0145,+0.1148] p=0.005
+    [self_vs_qwen14b    ] conc (23456): qwen 0.923 vs 0.913 (+0.010 [-0.004,+0.026]) | llama 0.834 vs 0.812 (+0.021 [-0.006,+0.046]) | S=+0.0155 95%[+0.0001,+0.0330] p=0.024
+    [self_vs_qwen14b    ] disc ( 3816): qwen 0.806 vs 0.780 (+0.026 [-0.013,+0.064]) | llama 0.543 vs 0.484 (+0.059 [-0.010,+0.126]) | S=+0.0425 95%[+0.0009,+0.0817] p=0.024
+
+  == Target: len_words (conc=23718, disc=3576) ==
+    spearman on L_qwen4b:  qwen4b=0.826, llama3b=0.790, qwen14b=0.808
+    spearman on L_llama3b: llama3b=0.568, qwen4b=0.537, qwen14b=0.519
+    [self_vs_other_small] conc (23718): qwen 0.920 vs 0.912 (+0.007 [-0.006,+0.022]) | llama 0.821 vs 0.813 (+0.008 [-0.017,+0.034]) | S=+0.0079 95%[-0.0052,+0.0218] p=0.122
+    [self_vs_other_small] disc ( 3576): qwen 0.800 vs 0.723 (+0.077 [+0.027,+0.134]) | llama 0.556 vs 0.494 (+0.062 [-0.008,+0.133]) | S=+0.0696 95%[+0.0182,+0.1257] p=0.004
+    [self_vs_qwen14b    ] conc (23718): qwen 0.920 vs 0.910 (+0.009 [-0.006,+0.025]) | llama 0.821 vs 0.804 (+0.017 [-0.007,+0.045]) | S=+0.0132 95%[-0.0031,+0.0299] p=0.058
+    [self_vs_qwen14b    ] disc ( 3576): qwen 0.800 vs 0.780 (+0.020 [-0.020,+0.061]) | llama 0.556 vs 0.477 (+0.079 [+0.011,+0.148]) | S=+0.0494 95%[+0.0101,+0.0921] p=0.007
+
+  == 2A_choice_prob (with qwen->llam at lr=1e-4) ==
+    spearman: q->q=0.805, q->l(1e-4)=0.304, l->q=0.704, l->l=0.757
+    conc (17076): qwen 0.903 vs 0.881 (+0.023) | llama 0.902 vs 0.638 (+0.265) | S=+0.1438 95%[+0.1092,+0.1804] p=0.000
+    disc ( 7878): qwen 0.857 vs 0.735 (+0.121) | llama 0.776 vs 0.622 (+0.154) | S=+0.1378 95%[+0.0851,+0.1882] p=0.000
