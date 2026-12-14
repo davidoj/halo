@@ -19,19 +19,26 @@ h1 { font-size:1.85rem; line-height:1.2; margin:0 0 8px; }
 h2 { font-size:1.32rem; margin:2.1em 0 .6em; padding-top:.6em; border-top:1px solid var(--rule); }
 h3 { font-size:1.06rem; margin:1.4em 0 .4em; }
 p, li { max-width:74ch; }
+ul, ol { padding-left:22px; }
+li { margin-bottom:5px; }
 .sub { color:var(--muted); margin:0 0 22px; }
 figure { margin:18px 0 24px; }
 figure img { width:100%; height:auto; border:1px solid var(--rule); border-radius:4px; background:#fcfcfb; }
-figcaption { color:var(--muted); font-size:.89rem; margin-top:6px; max-width:78ch; }
-table { border-collapse:collapse; width:100%; margin:14px 0 22px; font-size:.90rem; }
-th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+figcaption, .tcap { color:var(--muted); font-size:.87rem; margin-top:6px; max-width:78ch; }
+.tcap { margin:16px 0 6px; }
+table { border-collapse:collapse; width:100%; max-width:100%; margin:8px 0 22px; font-size:.82rem; line-height:1.35; }
+th, td { text-align:left; padding:6px 7px; border-bottom:1px solid var(--rule); vertical-align:top;
+  white-space:normal; overflow-wrap:break-word; }
 th { color:var(--muted); font-weight:600; }
-td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+.ci { display:block; font-size:.73rem; color:var(--muted); margin-top:1px; }
 pre.prompt { white-space:pre-wrap; word-wrap:break-word; background:var(--panel); border:1px solid var(--rule);
   border-radius:4px; padding:10px 14px; font-size:.83rem; line-height:1.45; margin:8px 0 14px; }
 code { font-size:.88em; background:var(--panel); padding:1px 4px; border-radius:3px; }
 a { color:var(--blue); }
 """
+
+_NUM_CI_RE = re.compile(r"^([+-]?\d[\d.,]*)\s*(\([^)]+\))$")
 
 
 def _inline(text: str) -> str:
@@ -41,6 +48,14 @@ def _inline(text: str) -> str:
     s = re.sub(r"(?<!href=\")(?<!>)(https?://[^\s<]+)", r'<a href="\1">\1</a>', s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
     return s
+
+
+def _cell_html(val: str, is_num: bool) -> str:
+    if is_num:
+        mo = _NUM_CI_RE.match(val.strip())
+        if mo:
+            return f'{_inline(mo.group(1))}<span class="ci">{_inline(mo.group(2))}</span>'
+    return _inline(val)
 
 
 def _is_num(cell: str) -> bool:
@@ -112,7 +127,10 @@ def _render_md(md: str) -> tuple[str, str]:
             th = "".join(f'<th{" class=num" if col_num[c] else ""}>{_inline(h)}</th>' for c, h in enumerate(hdr))
             trs = [f"<tr>{th}</tr>"]
             for r in body_rows:
-                tds = "".join(f'<td{" class=num" if col_num[c] else ""}>{_inline(val)}</td>' for c, val in enumerate(r))
+                tds = "".join(
+                    f'<td{" class=num" if col_num[c] else ""}>{_cell_html(val, col_num[c])}</td>'
+                    for c, val in enumerate(r)
+                )
                 trs.append(f"<tr>{tds}</tr>")
             out.append("<table>" + "".join(trs) + "</table>")
             continue
@@ -122,6 +140,17 @@ def _render_md(md: str) -> tuple[str, str]:
                 items.append(f"<li>{_inline(lines[i].strip()[2:])}</li>")
                 i += 1
             out.append("<ul>" + "".join(items) + "</ul>")
+            continue
+        if re.match(r"^\d+\.\s", s):
+            items = []
+            while i < len(lines) and re.match(r"^\d+\.\s", lines[i].strip()):
+                items.append(f"<li>{_inline(re.sub(r'^\\d+\\.\\s+', '', lines[i].strip()))}</li>")
+                i += 1
+            out.append("<ol>" + "".join(items) + "</ol>")
+            continue
+        if s.startswith("*Table ") and s.endswith("*"):
+            out.append(f'<p class="tcap">{_inline(s[1:-1])}</p>')
+            i += 1
             continue
         cls = ' class="sub"' if saw_h1 and len(out) == 1 else ""
         out.append(f"<p{cls}>{_inline(s)}</p>")
