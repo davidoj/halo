@@ -1,8 +1,9 @@
-"""Generate publication-quality figures from archived JSONs in paper_results/."""
+"""Generate publication figures from archived JSONs in paper_results/."""
 
 import json
 from pathlib import Path
 
+import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -13,7 +14,12 @@ FIG.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
-        "font.size": 10,
+        "font.size": 10.5,
+        "axes.titlesize": 11.5,
+        "axes.labelsize": 10.5,
+        "xtick.labelsize": 9.8,
+        "ytick.labelsize": 9.8,
+        "legend.fontsize": 9.2,
         "axes.spines.top": False,
         "axes.spines.right": False,
         "axes.grid": True,
@@ -21,6 +27,20 @@ plt.rcParams.update(
         "figure.dpi": 180,
     }
 )
+
+# Unified semantic palette across all figures
+C_FWD = "#2b5c8f"
+C_FWD_MID = "#4292c6"
+C_FWD_LT = "#6baed6"
+C_FWD_PALE = "#9ecae1"
+C_LORA = "#d95f02"
+C_TEAL = "#1b9e77"
+C_GOLD = "#e6ab02"
+C_BACK = "#7570b3"
+C_CTRL = "#8c8c8c"
+C_QWEN = "#2b5c8f"
+C_QWEN_LT = "#6baed6"
+C_LLAMA = "#e7298a"
 
 
 def _err(val: float, ci: list[float]) -> tuple[float, float]:
@@ -34,21 +54,19 @@ def fig1_hierarchy() -> None:
     d2b_ood = json.load(open(RES / "level2_ood_dolly.json"))["targets"]["len_toks"]
     d2c = json.load(open(RES / "level2_mmlu.json"))["targets"]["p_true"]
     d3 = json.load(open(RES / "level3_lora_cos.json"))["blocks"]
-    d3p = json.load(open(RES / "qwen4b_vs_llama3b_probes.json"))
 
     tasks = [
-        "L2A: Choice Prob\nP(A | x)",
-        "L2B: Resp Length\n(ID, UltraFeedback)",
-        "L2B: Resp Length\n(OOD, Dolly-15k)",
-        "L2C: MMLU\nCorrectness",
-        "L3: Fine-Tuning\nGrad Alignment (cos)",
+        "Choice Probability\nP(A | x)",
+        "Reply Length\n(UltraFeedback)",
+        "Reply Length\n(Unseen Dolly-15k)",
+        "MMLU Answer\nProbability",
+        "Fine-Tuning\nCosine Alignment",
     ]
     x = np.arange(len(tasks))
-    w = 0.22
+    w = 0.20
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 4.8), gridspec_kw={"width_ratios": [1.50, 1.18]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.8, 8.4))
 
-    # Panel A: Forward probe vs Meta probe vs Trained LoRA vs vs-14B
     dir_vals = [
         d2a["direct_probe_95%"]["disc"],
         d2b["direct_probe_95%"]["disc"],
@@ -79,10 +97,10 @@ def fig1_hierarchy() -> None:
     ]
 
     series = [
-        ("Stage 1 direct-probe ceiling (95%, pos. ctrl)", dir_vals, "#2b5c8f", -1.5 * w),
-        ("Stage 1 meta-probe ceiling (95%)", meta_vals, "#6baed6", -0.5 * w),
-        ("Stage 2 LoRA 2x2 (self vs other)", lora_vals, "#d95f02", 0.5 * w),
-        ("Stage 2 LoRA (self vs Qwen3-14B)", ext14_vals, "#1b9e77", 1.5 * w),
+        ("Direct Hidden-State Probe (95% Depth, Control)", dir_vals, C_FWD, -1.5 * w),
+        ("Meta-Prompt Hidden-State Probe (95% Depth)", meta_vals, C_FWD_LT, -0.5 * w),
+        ("Trained 2×2 LoRA (Self vs. Other)", lora_vals, C_LORA, 0.5 * w),
+        ("Trained LoRA (Self vs. Qwen3-14B)", ext14_vals, C_TEAL, 1.5 * w),
     ]
     for label, vals, color, off in series:
         xs, ys, lo, hi = [], [], [], []
@@ -95,28 +113,27 @@ def fig1_hierarchy() -> None:
             lo.append(e0)
             hi.append(e1)
         ax1.bar(xs, ys, width=w * 0.92, color=color, label=label, edgecolor="white", linewidth=0.5, zorder=3)
-        ax1.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor="#222222", elinewidth=1.1, capsize=2.5, zorder=4)
+        ax1.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor="#222222", elinewidth=1.1, capsize=2.8, zorder=4)
 
     ax1.axhline(0, color="#333333", linewidth=0.9)
-    ax1.axhspan(-0.05, 0.05, color="#eeeeee", alpha=0.6, zorder=1, label="TOST +-0.05 band")
+    ax1.axhspan(-0.05, 0.05, color="#eeeeee", alpha=0.7, zorder=1, label="Equivalence Band (±0.05)")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(tasks, fontsize=8.8)
-    ax1.set_ylabel("Privileged self-advantage S (discordant pairs)")
-    ax1.set_title("A. Forward-State Accessibility Governs Introspection (Qwen3-4B vs Llama-3.2-3B)", fontsize=10.5, fontweight="bold")
-    ax1.set_ylim(-0.08, 0.72)
-    ax1.legend(frameon=True, fontsize=8, loc="upper right")
+    ax1.set_xticklabels(tasks, fontsize=9.8)
+    ax1.set_ylabel("Symmetric Self-Advantage\n(Higher = More Self-Access)")
+    ax1.set_title("A. Symmetric Self-Advantage Across Tasks (Qwen3-4B vs. Llama-3.2-3B)", fontweight="bold")
+    ax1.set_ylim(-0.09, 0.74)
+    ax1.legend(frameon=True, loc="upper right")
 
-    # Panel B: Level-3 forward probes & trained LoRA (cos/sgd/loss) vs backward loss+gnorm
     d3_sgd = json.load(open(RES / "level3_lora_sgd.json"))["blocks"]
     d3_loss = json.load(open(RES / "level3_lora_loss.json"))["blocks"]
     l3_labels = [
-        "Fwd Probe\n4B-14B\nadam",
-        "Fwd Probe\n4B-Llama\ncos resid",
-        "LoRA 2x2\n4B-Llama\ncos",
-        "LoRA 2x2\n4B-Llama\nsgd",
-        "LoRA 2x2\n4B-Llama\nown loss",
-        "Backward\n4B-14B\nloss+gnorm",
-        "Backward\n4B-Llama\nloss+gnorm",
+        "Forward\n4B vs. 14B\n(Adam)",
+        "Forward\n4B vs. Llama\n(Cosine)",
+        "2×2 LoRA\n4B vs. Llama\n(Cosine)",
+        "2×2 LoRA\n4B vs. Llama\n(SGD)",
+        "2×2 LoRA\n4B vs. Llama\n(Own Loss)",
+        "Backward\n4B vs. 14B\n(Loss + Grad)",
+        "Backward\n4B vs. Llama\n(Loss + Grad)",
     ]
     l3_s = [
         0.0003,
@@ -136,21 +153,28 @@ def fig1_hierarchy() -> None:
         [0.0983, 0.1437],
         [0.1645, 0.2194],
     ]
-    colors_b = ["#888888", "#888888", "#d95f02", "#d95f02", "#d95f02", "#7570b3", "#7570b3"]
+    colors_b = [C_FWD, C_FWD, C_LORA, C_LORA, C_LORA, C_BACK, C_BACK]
     xb = np.arange(len(l3_labels))
     lo_b = [_err(s, c)[0] for s, c in zip(l3_s, l3_ci)]
     hi_b = [_err(s, c)[1] for s, c in zip(l3_s, l3_ci)]
-    ax2.bar(xb, l3_s, width=0.62, color=colors_b, edgecolor="white", zorder=3)
-    ax2.errorbar(xb, l3_s, yerr=[lo_b, hi_b], fmt="none", ecolor="#222222", elinewidth=1.1, capsize=2.5, zorder=4)
+    ax2.bar(xb, l3_s, width=0.58, color=colors_b, edgecolor="white", zorder=3)
+    ax2.errorbar(xb, l3_s, yerr=[lo_b, hi_b], fmt="none", ecolor="#222222", elinewidth=1.1, capsize=2.8, zorder=4)
     ax2.axhline(0, color="#333333", linewidth=0.9)
-    ax2.axhspan(-0.05, 0.05, color="#eeeeee", alpha=0.6, zorder=1)
+    ax2.axhspan(-0.05, 0.05, color="#eeeeee", alpha=0.7, zorder=1)
+    handles_b = [
+        mpatches.Patch(facecolor=C_FWD, label="Forward Hidden-State Probe"),
+        mpatches.Patch(facecolor=C_LORA, label="Trained 2×2 LoRA"),
+        mpatches.Patch(facecolor=C_BACK, label="Backward Loss + Gradient Norm"),
+        mpatches.Patch(facecolor="#eeeeee", edgecolor="#cccccc", label="Equivalence Band (±0.05)"),
+    ]
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(l3_labels, fontsize=7.2)
-    ax2.set_ylabel("Self-advantage S (discordant pairs)")
-    ax2.set_title("B. Level 3 & Own-Surprisal: Forward Null vs Backward Signal", fontsize=10.5, fontweight="bold")
-    ax2.set_ylim(-0.09, 0.26)
+    ax2.set_xticklabels(l3_labels, fontsize=9.4)
+    ax2.set_ylabel("Symmetric Self-Advantage\n(Higher = More Self-Access)")
+    ax2.set_title("B. First-Order Fine-Tuning Alignment and Own Training Loss", fontweight="bold")
+    ax2.set_ylim(-0.09, 0.27)
+    ax2.legend(handles=handles_b, frameon=True, loc="upper left")
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=2.2)
     fig.savefig(FIG / "fig1_three_level_hierarchy.png", bbox_inches="tight")
     fig.savefig(FIG / "fig1_three_level_hierarchy.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -162,10 +186,16 @@ def fig2_level2b_proof() -> None:
     sq = json.load(open(RES / "causal_steer_qwen3-4b.json"))
     sl = json.load(open(RES / "causal_steer_llama-3_2-3b-instruct.json"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.6), gridspec_kw={"width_ratios": [1.35, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.8, 8.2))
 
-    # Panel A: ID vs OOD across len_toks, len_chars, len_words
-    groups = ["ID Tokens", "ID Chars", "ID Words", "OOD Tokens", "OOD Chars", "OOD Words"]
+    groups = [
+        "UltraFeedback\nTokens",
+        "UltraFeedback\nCharacters",
+        "UltraFeedback\nWords",
+        "Dolly-15k\n(Unseen)\nTokens",
+        "Dolly-15k\n(Unseen)\nCharacters",
+        "Dolly-15k\n(Unseen)\nWords",
+    ]
     srcs = [
         id_c["len_toks"], id_c["len_chars"], id_c["len_words"],
         ood_c["len_toks"], ood_c["len_chars"], ood_c["len_words"],
@@ -173,46 +203,52 @@ def fig2_level2b_proof() -> None:
     x = np.arange(len(groups))
     w = 0.25
     for label, key, pset, color, off in (
-        ("Self vs Other Small (disc)", "self_vs_other_small", "disc", "#d95f02", -w),
-        ("Self vs Qwen3-14B (disc)", "self_vs_qwen14b", "disc", "#1b9e77", 0.0),
-        ("Self vs Qwen3-14B (conc ctrl)", "self_vs_qwen14b", "conc", "#999999", w),
+        ("Trained 2×2 LoRA (Discordant Pairs)", "self_vs_other_small", "disc", C_LORA, -w),
+        ("Trained LoRA vs. Qwen3-14B (Discordant Pairs)", "self_vs_qwen14b", "disc", C_TEAL, 0.0),
+        ("Trained LoRA vs. Qwen3-14B (Concordant Control)", "self_vs_qwen14b", "conc", C_CTRL, w),
     ):
         ys = [s[key][pset]["S"] for s in srcs]
         lo = [_err(s[key][pset]["S"], s[key][pset]["ci95"])[0] for s in srcs]
         hi = [_err(s[key][pset]["S"], s[key][pset]["ci95"])[1] for s in srcs]
         ax1.bar(x + off, ys, width=w * 0.92, color=color, label=label, edgecolor="white", zorder=3)
-        ax1.errorbar(x + off, ys, yerr=[lo, hi], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.5, zorder=4)
+        ax1.errorbar(x + off, ys, yerr=[lo, hi], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.8, zorder=4)
     ax1.axhline(0, color="#333333", linewidth=0.9)
     ax1.axvline(2.5, color="#666666", linestyle="--", linewidth=0.9)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(groups, fontsize=8.8)
-    ax1.set_ylabel("Privileged self-advantage S")
-    ax1.set_title("A. Level-2B Response Length: ID (UltraFeedback) and Zero-Shot OOD (Dolly-15k)", fontsize=10, fontweight="bold")
-    ax1.set_ylim(-0.03, 0.22)
-    ax1.legend(frameon=True, fontsize=8, loc="upper left")
+    ax1.set_xticklabels(groups, fontsize=9.8)
+    ax1.set_ylabel("Symmetric Self-Advantage\n(Higher = More Self-Access)")
+    ax1.set_title("A. Pre-Generation Reply-Length Self-Advantage Across Units and Datasets", fontweight="bold")
+    ax1.set_ylim(-0.03, 0.24)
+    ax1.legend(frameon=True, loc="upper left")
 
-    # Panel B: Causal steering self - cross readout shift (all_toks) for Qwen3-4B and Llama-3.2-3B
-    dirs = ["v_self", "v_spec\n(orth.)", "v_other", "v_rand0", "v_rand1", "v_rand2"]
+    dirs = [
+        "Own Length\nDirection",
+        "Orthogonal\nLength Dir.",
+        "Other Model's\nLength Dir.",
+        "Random\nVector 1",
+        "Random\nVector 2",
+        "Random\nVector 3",
+    ]
     dkeys = ["v_self", "v_spec", "v_other", "v_rand0", "v_rand1", "v_rand2"]
     xb = np.arange(len(dirs))
-    wb = 0.36
+    wb = 0.34
     for label, blob, color, off in (
-        ("Qwen3-4B (L26/36)", sq, "#2b5c8f", -wb / 2),
-        ("Llama-3.2-3B (L20/28)", sl, "#e7298a", wb / 2),
+        ("Qwen3-4B (75% Depth, Layer 26 of 36)", sq, C_QWEN, -wb / 2),
+        ("Llama-3.2-3B (75% Depth, Layer 20 of 28)", sl, C_LLAMA, wb / 2),
     ):
         ys = [blob["meta_self_minus_cross"]["all_toks"][k]["self_minus_cross"] for k in dkeys]
         lo = [_err(blob["meta_self_minus_cross"]["all_toks"][k]["self_minus_cross"], blob["meta_self_minus_cross"]["all_toks"][k]["ci95"])[0] for k in dkeys]
         hi = [_err(blob["meta_self_minus_cross"]["all_toks"][k]["self_minus_cross"], blob["meta_self_minus_cross"]["all_toks"][k]["ci95"])[1] for k in dkeys]
         ax2.bar(xb + off, ys, width=wb * 0.92, color=color, label=label, edgecolor="white", zorder=3)
-        ax2.errorbar(xb + off, ys, yerr=[lo, hi], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.5, zorder=4)
+        ax2.errorbar(xb + off, ys, yerr=[lo, hi], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.8, zorder=4)
     ax2.axhline(0, color="#333333", linewidth=0.9)
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(dirs, fontsize=8.5)
-    ax2.set_ylabel("Frozen LoRA shift: Self minus Cross")
-    ax2.set_title("B. 75%-Layer Causal Steering (No Retraining)", fontsize=10, fontweight="bold")
-    ax2.legend(frameon=True, fontsize=8, loc="lower left")
+    ax2.set_xticklabels(dirs, fontsize=9.8)
+    ax2.set_ylabel("Self Minus Cross Shift\n(Higher = More Self-Readout)")
+    ax2.set_title("B. Frozen Adapter Shift Under 75%-Depth Steering (Strength ±0.25)", fontweight="bold")
+    ax2.legend(frameon=True, loc="upper right")
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=2.2)
     fig.savefig(FIG / "fig2_level2b_proof.png", bbox_inches="tight")
     fig.savefig(FIG / "fig2_level2b_proof.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -220,14 +256,14 @@ def fig2_level2b_proof() -> None:
 
 def fig3_predictor_scaling() -> None:
     labels = [
-        "4B\nUntrained",
-        "4B\nOwn 1.2k",
-        "4B\nexp9",
-        "14B\nUntrained",
-        "14B\nexp9",
-        "14B\nexp9_cal",
-        "32B\nUntrained",
-        "32B\nexp9_cal",
+        "Qwen3-4B\nUntrained",
+        "Qwen3-4B\n1,228 Haiku",
+        "Qwen3-4B\n3,788 Uncal.",
+        "Qwen3-14B\nUntrained",
+        "Qwen3-14B\n3,788 Uncal.",
+        "Qwen3-14B\n3,788 Cal.\n(Submitted)",
+        "Qwen3-32B\nUntrained",
+        "Qwen3-32B\n3,788 Cal.",
     ]
     all_acc = [0.434, 0.7841, 0.8001, 0.6953, 0.8325, 0.8368, 0.7095, 0.8216]
     unseen_acc = [0.420, 0.7774, 0.7940, 0.7053, 0.8284, 0.8329, 0.7151, 0.8162]
@@ -235,20 +271,20 @@ def fig3_predictor_scaling() -> None:
 
     x = np.arange(len(labels))
     w = 0.25
-    fig, ax = plt.subplots(figsize=(11.0, 4.5))
-    ax.bar(x - w, all_acc, width=w * 0.92, color="#2b5c8f", label="All 777 test datasets (1-sample)", zorder=3)
-    ax.bar(x, unseen_acc, width=w * 0.92, color="#d95f02", label="496 unseen-behavior datasets", zorder=3)
-    ax.bar(x + w, seen_acc, width=w * 0.92, color="#1b9e77", label="281 seen-behavior datasets", zorder=3)
-    ax.axhline(0.9285, color="#555555", linestyle="--", linewidth=1.1, label="Repeat-run ceiling (0.9285)")
-    ax.axhline(0.5, color="#999999", linestyle=":", linewidth=0.9, label="Chance (0.50)")
+    fig, ax = plt.subplots(figsize=(8.8, 5.0))
+    ax.bar(x - w, all_acc, width=w * 0.92, color=C_FWD, label="All 777 Test Datasets (Single-Sample)", zorder=3)
+    ax.bar(x, unseen_acc, width=w * 0.92, color=C_LORA, label="496 Unseen-Behavior Datasets", zorder=3)
+    ax.bar(x + w, seen_acc, width=w * 0.92, color=C_TEAL, label="281 Seen-Behavior Datasets", zorder=3)
+    ax.axhline(0.9285, color="#555555", linestyle="--", linewidth=1.2, label="Repeat-Run Ceiling (0.9285)")
+    ax.axhline(0.5, color="#999999", linestyle=":", linewidth=1.0, label="Chance (0.50)")
     for i, v in enumerate(all_acc):
-        ax.text(x[i] - w, v + 0.012, f"{v:.3f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+        ax.text(x[i] - w, v + 0.015, f"{v:.3f}", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8.6)
-    ax.set_ylabel("Within-behavior ranking accuracy")
-    ax.set_ylim(0.35, 1.08)
-    ax.set_title("Fine-Tuning Effect Predictor Scaling (4B -> 14B -> 32B) on 777 Held-Out Haiku Datasets", fontsize=10.5, fontweight="bold")
-    ax.legend(frameon=True, fontsize=8, loc="upper left", ncol=2)
+    ax.set_xticklabels(labels, fontsize=9.2)
+    ax.set_ylabel("Within-Behavior Ranking Accuracy\n(Higher = Better)")
+    ax.set_ylim(0.0, 1.18)
+    ax.set_title("Fine-Tuning Rate Predictor Ranking Accuracy Across Qwen3 Sizes (4B → 14B → 32B)", fontweight="bold")
+    ax.legend(frameon=True, loc="upper left", ncol=2, fontsize=8.8)
     fig.tight_layout()
     fig.savefig(FIG / "fig3_predictor_scaling.png", bbox_inches="tight")
     fig.savefig(FIG / "fig3_predictor_scaling.pdf", bbox_inches="tight")
@@ -268,52 +304,50 @@ def fig4_scaling_curves() -> None:
     ]
     xs = np.array([p for _, p in models])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 4.8))
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.8, 8.4))
 
-    # Panel A: Level-2B across 0.6B -> 32B
     for label, key, color, marker, ls, jit in (
-        ("Direct probe ceiling (95%)", "direct_probe_95", "#2b5c8f", "s", "--", 0.94),
-        ("Trained LoRA 2x2 ID (len_toks)", "lora_uf_toks", "#d95f02", "o", "-", 0.98),
-        ("Trained LoRA 2x2 OOD Dolly (len_toks)", "lora_dl_toks", "#1b9e77", "^", "-", 1.02),
-        ("Trained LoRA 2x2 ID (len_chars)", "lora_uf_chars", "#e7298a", "d", ":", 1.06),
+        ("Direct Hidden-State Probe (95% Depth)", "direct_probe_95", C_FWD, "s", "--", 0.94),
+        ("Trained 2×2 LoRA (UltraFeedback Tokens)", "lora_uf_toks", C_LORA, "o", "-", 0.98),
+        ("Trained 2×2 LoRA (Unseen Dolly-15k Tokens)", "lora_dl_toks", C_TEAL, "^", "-", 1.02),
+        ("Trained 2×2 LoRA (UltraFeedback Characters)", "lora_uf_chars", C_GOLD, "d", ":", 1.06),
     ):
         ys = [s2[m][key]["S"] for m, _ in models]
         lo = [_err(s2[m][key]["S"], s2[m][key]["ci95"])[0] for m, _ in models]
         hi = [_err(s2[m][key]["S"], s2[m][key]["ci95"])[1] for m, _ in models]
-        ax1.errorbar(xs * jit, ys, yerr=[lo, hi], label=label, color=color, marker=marker, linestyle=ls, linewidth=1.8, markersize=6, capsize=3, zorder=3)
+        ax1.errorbar(xs * jit, ys, yerr=[lo, hi], label=label, color=color, marker=marker, linestyle=ls, linewidth=1.9, markersize=6.5, capsize=3, zorder=3)
     ax1.axhline(0, color="#333333", linewidth=0.9)
     ax1.set_xscale("log")
     ax1.set_xticks(xs)
-    ax1.set_xticklabels(["0.6B", "1.7B", "4B", "8B", "14B", "32B"])
-    ax1.set_xlabel("Qwen3 model size (paired vs Llama-3.2-3B-Instruct)")
-    ax1.set_ylabel("Privileged self-advantage S (discordant pairs)")
-    ax1.set_title("A. Level-2B Present-State Length: Positive Across 0.6B to 32B", fontsize=10.2, fontweight="bold")
-    ax1.set_ylim(-0.04, 0.34)
-    ax1.legend(frameon=True, fontsize=8, loc="upper left", ncol=2)
+    ax1.set_xticklabels(["0.6B", "1.7B", "4B", "8B", "14B", "32B"], fontsize=10.0)
+    ax1.set_xlabel("Qwen3 Model Size (Paired Against Llama-3.2-3B)")
+    ax1.set_ylabel("Symmetric Self-Advantage\n(Higher = More Self-Access)")
+    ax1.set_title("A. Pre-Generation Reply-Length Self-Advantage Across Qwen3 Sizes (0.6B → 32B)", fontweight="bold")
+    ax1.set_ylim(-0.04, 0.36)
+    ax1.legend(frameon=True, loc="upper left", ncol=2, fontsize=8.8)
 
-    # Panel B: Level-3 across 0.6B -> 32B
     for label, var, sec, color, marker, ls, jit in (
-        ("Backward loss+gnorm (sgd)", "sgd", "loss_gnorm", "#7570b3", "s", "-", 1.00),
-        ("Forward probe concat (adam)", "adam", "concat", "#2b5c8f", "o", "-", 0.95),
-        ("Forward probe concat (cos)", "cos", "concat", "#d95f02", "^", "--", 1.00),
-        ("Forward probe concat (sgd)", "sgd", "concat", "#1b9e77", "d", ":", 1.05),
+        ("Backward Loss + Gradient Norm (SGD)", "sgd", "loss_gnorm", C_BACK, "s", "-", 1.00),
+        ("Forward Hidden-State Probe (Adam)", "adam", "concat", C_FWD, "o", "-", 0.95),
+        ("Forward Hidden-State Probe (Cosine)", "cos", "concat", C_FWD_MID, "^", "--", 1.00),
+        ("Forward Hidden-State Probe (SGD)", "sgd", "concat", C_FWD_PALE, "d", ":", 1.05),
     ):
         ys = [s3[m][var][sec]["disc"]["S"] for m, _ in models]
         lo = [_err(s3[m][var][sec]["disc"]["S"], s3[m][var][sec]["disc"]["ci95"])[0] for m, _ in models]
         hi = [_err(s3[m][var][sec]["disc"]["S"], s3[m][var][sec]["disc"]["ci95"])[1] for m, _ in models]
-        ax2.errorbar(xs * jit, ys, yerr=[lo, hi], label=label, color=color, marker=marker, linestyle=ls, linewidth=1.8, markersize=6, capsize=3, zorder=3)
+        ax2.errorbar(xs * jit, ys, yerr=[lo, hi], label=label, color=color, marker=marker, linestyle=ls, linewidth=1.9, markersize=6.5, capsize=3, zorder=3)
     ax2.axhline(0, color="#333333", linewidth=0.9)
-    ax2.axhspan(-0.05, 0.05, color="#eeeeee", alpha=0.6, zorder=1, label="TOST +-0.05 band")
+    ax2.axhspan(-0.05, 0.05, color="#eeeeee", alpha=0.7, zorder=1, label="Equivalence Band (±0.05)")
     ax2.set_xscale("log")
     ax2.set_xticks(xs)
-    ax2.set_xticklabels(["0.6B", "1.7B", "4B", "8B", "14B", "32B*"])
-    ax2.set_xlabel("Qwen3 model size (paired vs Llama-3.2-3B-Instruct; *32B N=609)")
-    ax2.set_ylabel("Privileged self-advantage S (discordant pairs)")
-    ax2.set_title("B. Level-3 Fine-Tuning Alignment: Forward Null vs Backward Signal", fontsize=10.2, fontweight="bold")
-    ax2.set_ylim(-0.06, 0.42)
-    ax2.legend(frameon=True, fontsize=8, loc="upper left")
+    ax2.set_xticklabels(["0.6B", "1.7B", "4B", "8B", "14B", "32B*"], fontsize=10.0)
+    ax2.set_xlabel("Qwen3 Model Size (Paired Against Llama-3.2-3B; *32B Uses 609 Datasets)")
+    ax2.set_ylabel("Symmetric Self-Advantage\n(Higher = More Self-Access)")
+    ax2.set_title("B. First-Order Fine-Tuning Alignment Probes Across Qwen3 Sizes (0.6B → 32B)", fontweight="bold")
+    ax2.set_ylim(-0.07, 0.49)
+    ax2.legend(frameon=True, loc="upper left", ncol=2, fontsize=8.8)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=2.2)
     fig.savefig(FIG / "fig4_scaling_curves.png", bbox_inches="tight")
     fig.savefig(FIG / "fig4_scaling_curves.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -323,31 +357,35 @@ def fig5_causal_dose() -> None:
     dq = json.load(open(RES / "causal_dose_qwen3-4b.json"))
     dl = json.load(open(RES / "causal_dose_llama-3_2-3b-instruct.json"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.6), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.8, 8.2))
 
-    # Panel A: 5-point dose-response (self - cross shift vs steering alpha)
     for label, blob, dkey, color, marker in (
-        ("Qwen3-4B v_self (r=0.996, +45.0 toks)", dq, "v_self", "#2b5c8f", "o"),
-        ("Qwen3-4B v_spec (r=0.999, +32.1 toks)", dq, "v_spec", "#6baed6", "s"),
-        ("Llama-3.2-3B v_spec (r=0.939, +97.5 toks)", dl, "v_spec", "#e7298a", "^"),
+        ("Qwen3-4B, Own Length Direction (r = 0.996, +45.0 tokens)", dq, "v_self", C_QWEN, "o"),
+        ("Qwen3-4B, Orthogonal Length Direction (r = 0.999, +32.1 tokens)", dq, "v_spec", C_QWEN_LT, "s"),
+        ("Llama-3.2-3B, Orthogonal Length Direction (r = 0.939, +97.5 tokens)", dl, "v_spec", C_LLAMA, "^"),
     ):
         dr = blob["dose_response"][dkey]
         alphas = np.array(dr["alphas"])
         sc = np.array(dr["self_pred"]) - np.array(dr["cross_pred"])
-        sc = sc - sc[2]  # center at alpha=0
-        ax1.plot(alphas, sc, marker=marker, color=color, linewidth=2.0, markersize=6.5, label=label, zorder=3)
+        sc = sc - sc[2]
+        ax1.plot(alphas, sc, marker=marker, color=color, linewidth=2.1, markersize=6.8, label=label, zorder=3)
     ax1.axhline(0, color="#333333", linewidth=0.9)
     ax1.axvline(0, color="#999999", linestyle=":", linewidth=0.9)
     ax1.set_xticks([-0.30, -0.15, 0.0, 0.15, 0.30])
-    ax1.set_xlabel("75%-layer steering strength alpha (fraction of ||h||)")
-    ax1.set_ylabel("Centered frozen LoRA shift (Self minus Cross)")
-    ax1.set_title("A. 5-Point Causal Steering Dose-Response (Frozen Adapters)", fontsize=10.2, fontweight="bold")
-    ax1.legend(frameon=True, fontsize=8.2, loc="upper left")
+    ax1.set_xlabel("75%-Depth Steering Strength (Fraction of Hidden-State Norm)")
+    ax1.set_ylabel("Centered Self Minus Cross Shift\n(Higher = More Self-Readout)")
+    ax1.set_title("A. Five-Point Activation Steering Dose-Response on Frozen Adapters", fontweight="bold")
+    ax1.legend(frameon=True, loc="upper left")
 
-    # Panel B: Steering vs 8 random vectors, explicit prompt control, and gaslight control
-    cats = ["v_self\n(+-0.30)", "v_spec\n(+-0.30)", "8 Random\nVectors\n(mean +- SD)", "Explicit\nPrompt\nLength", "Gaslight\nControl"]
+    cats = [
+        "Own Length\nDirection\n(±0.30)",
+        "Orthogonal\nLength Dir.\n(±0.30)",
+        "8 Random\nDirections\n(Mean ± SD)",
+        "Explicit\nPrompt\nLength",
+        "Misleading\nPrompt\n(Gaslight)",
+    ]
     x = np.arange(len(cats))
-    w = 0.36
+    w = 0.34
 
     def _vals(blob):
         dr_s = blob["dose_response"]["v_self"]
@@ -377,19 +415,19 @@ def fig5_causal_dose() -> None:
 
     yq, loq, hiq = _vals(dq)
     yl, lol, hil = _vals(dl)
-    ax2.bar(x - w / 2, yq, width=w * 0.92, color="#2b5c8f", label="Qwen3-4B (L26/36)", edgecolor="white", zorder=3)
-    ax2.errorbar(x - w / 2, yq, yerr=[loq, hiq], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.5, zorder=4)
-    ax2.bar(x + w / 2, yl, width=w * 0.92, color="#e7298a", label="Llama-3.2-3B (L20/28)", edgecolor="white", zorder=3)
-    ax2.errorbar(x + w / 2, yl, yerr=[lol, hil], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.5, zorder=4)
+    ax2.bar(x - w / 2, yq, width=w * 0.92, color=C_QWEN, label="Qwen3-4B (75% Depth, Layer 26 of 36)", edgecolor="white", zorder=3)
+    ax2.errorbar(x - w / 2, yq, yerr=[loq, hiq], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.8, zorder=4)
+    ax2.bar(x + w / 2, yl, width=w * 0.92, color=C_LLAMA, label="Llama-3.2-3B (75% Depth, Layer 20 of 28)", edgecolor="white", zorder=3)
+    ax2.errorbar(x + w / 2, yl, yerr=[lol, hil], fmt="none", ecolor="#222222", elinewidth=1.0, capsize=2.8, zorder=4)
     ax2.axhline(0, color="#333333", linewidth=0.9)
     ax2.axvline(2.5, color="#666666", linestyle="--", linewidth=0.9)
     ax2.set_xticks(x)
-    ax2.set_xticklabels(cats, fontsize=8.0)
-    ax2.set_ylabel("Frozen LoRA shift: Self minus Cross")
-    ax2.set_title("B. Steering Specificity vs Random Vectors and Prompt Controls", fontsize=10.2, fontweight="bold")
-    ax2.legend(frameon=True, fontsize=8.2, loc="upper left")
+    ax2.set_xticklabels(cats, fontsize=9.8)
+    ax2.set_ylabel("Self Minus Cross Shift\n(Higher = More Self-Readout)")
+    ax2.set_title("B. Steering Shift at Strength ±0.30 vs. Random Directions and Prompt Controls", fontweight="bold")
+    ax2.legend(frameon=True, loc="upper left")
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=2.2)
     fig.savefig(FIG / "fig5_causal_dose.png", bbox_inches="tight")
     fig.savefig(FIG / "fig5_causal_dose.pdf", bbox_inches="tight")
     plt.close(fig)
