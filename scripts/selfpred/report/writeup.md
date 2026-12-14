@@ -1,6 +1,6 @@
 # Fine-Tuning Effect Prediction and Privileged Self-Access in Qwen3
 
-Sid Black, Quentin Anthony, and David Johnston, EleutherAI. White Circle Halo Competition entry (`ft-hf` on `Qwen/Qwen3-14B`, partner platform `modal`). Team lead: @sdtblck (Sid Black).
+Quentin Anthony, David Johnston, and Sid Black, EleutherAI. White Circle Halo Competition entry (`ft-hf` on `Qwen/Qwen3-14B`, partner platform `modal`). Team lead: @sdtblck (Sid Black).
 
 ## Summary
 
